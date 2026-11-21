@@ -1,0 +1,20 @@
+{
+    "hooks": [
+        {
+            "name": "app.payment.processor.qasimha",
+            "script": "./cartridge/scripts/hooks/qasimhaPaymentHooks"
+        },
+        {
+            "name": "app.payment.form.processor.qasimha",
+            "script": "./cartridge/scripts/hooks/qasimhaFormProcessor"
+        },
+        {
+            "name": "app.template.htmlHead",
+            "script": "./cartridge/scripts/hooks/qasimhaTemplateHooks"
+        },
+        {
+            "name": "app.template.afterHeader",
+            "script": "./cartridge/scripts/hooks/qasimhaTemplateHooks"
+        }
+    ]
+}

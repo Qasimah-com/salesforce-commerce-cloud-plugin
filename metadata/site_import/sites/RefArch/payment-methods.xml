@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<payment-settings xmlns="http://www.demandware.com/xml/impex/paymentsettings/2009-09-15">
+    <payment-processor processor-id="QASIMHA"/>
+    <payment-method method-id="QASIMHA">
+        <name xml:lang="x-default">Qasimha — pay in instalments</name>
+        <name xml:lang="ar">قسّمها — ادفع بالتقسيط</name>
+        <description xml:lang="x-default">Split the purchase into interest-free monthly instalments on the Qasimha hosted checkout.</description>
+        <description xml:lang="ar">قسّم مشترياتك إلى دفعات شهرية بدون فوائد على صفحة إتمام الشراء المستضافة لدى قسّمها.</description>
+        <enabled-flag>true</enabled-flag>
+        <processor-id>QASIMHA</processor-id>
+        <currencies>
+            <currency>SAR</currency>
+        </currencies>
+    </payment-method>
+</payment-settings>

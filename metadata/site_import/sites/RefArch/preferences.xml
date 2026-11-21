@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences xmlns="http://www.demandware.com/xml/impex/preferences/2007-03-31">
+    <custom-preferences>
+        <all-instances>
+            <preference preference-id="qasimhaEnabled">false</preference>
+            <preference preference-id="qasimhaEnvironment">sandbox</preference>
+            <preference preference-id="qasimhaWidgetProduct">true</preference>
+            <preference preference-id="qasimhaWidgetCart">true</preference>
+        </all-instances>
+    </custom-preferences>
+</preferences>

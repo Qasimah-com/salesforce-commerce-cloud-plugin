@@ -1,0 +1,19 @@
+<isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption">
+    <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+        <li class="nav-item" data-method-id="CREDIT_CARD">
+            <a class="nav-link credit-card-tab active" data-toggle="tab" href="#credit-card-content" role="tab">
+                <img class="credit-card-option"
+                    src="${URLUtils.staticURL('/images/credit.png')}"
+                    height="32"
+                    alt="${Resource.msg('msg.payment.card', 'confirmation', null)}"
+                >
+            </a>
+        </li>
+    <iselseif condition="${paymentOption.ID === 'QASIMHA'}">
+        <li class="nav-item qasimha-tab" data-method-id="QASIMHA">
+            <a class="nav-link qasimha-tab-link" data-toggle="tab" href="#qasimha-content" role="tab">
+                ${Resource.msg('qasimha.payment.name', 'qasimha', null)}
+            </a>
+        </li>
+    </isif>
+</isloop>

@@ -1,0 +1,28 @@
+{
+  "name": "qasimha-salesforce-commerce-cloud",
+  "version": "0.1.0",
+  "description": "Qasimha LINK cartridge for Salesforce B2C Commerce Cloud (SFRA): pay in instalments through the hosted checkout.",
+  "license": "MIT",
+  "author": "Qasimha",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint .",
+    "uploadCartridge": "sgmf-scripts --uploadCartridge int_qasimha && sgmf-scripts --uploadCartridge int_qasimha_sfra",
+    "release:metadata": "mkdir -p build && cd metadata && zip -r ../build/site_import.zip site_import"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.31.0",
+    "jest": "^29.7.0",
+    "sgmf-scripts": "^3.0.0"
+  },
+  "paths": {
+    "base": "../storefront-reference-architecture/cartridges/app_storefront_base/"
+  }
+}

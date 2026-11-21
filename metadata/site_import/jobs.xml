@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jobs xmlns="http://www.demandware.com/xml/impex/jobs/2015-07-01">
+    <job job-id="Qasimha-Fulfilment" priority="0">
+        <description>Reports shipped orders to Qasimha (fulfil) and purges old webhook de-duplication records.</description>
+        <parameters/>
+        <flow>
+            <context site-id="RefArch"/>
+            <step step-id="FulfilShippedOrders" type="custom.Qasimha.Fulfilment" enforce-restart="false">
+                <description>Calls POST /merchant/orders/{id}/fulfill once for every shipped order that carries a Qasimha order id.</description>
+                <parameters>
+                    <parameter name="LookbackDays">30</parameter>
+                </parameters>
+            </step>
+            <step step-id="PurgeWebhookEvents" type="custom.Qasimha.PurgeWebhookEvents" enforce-restart="false">
+                <description>Removes QasimhaWebhookEvent records older than the retention period.</description>
+                <parameters>
+                    <parameter name="RetentionDays">30</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules>
+            <on-running runtime-threshold="60m" enabled="false">
+                <mark-in-error/>
+            </on-running>
+            <on-retry number-of-retries="0" enabled="false"/>
+        </rules>
+        <triggers>
+            <run-recurring enabled="false">
+                <recurring-interval>
+                    <start-date>2026-01-01Z</start-date>
+                    <interval>1h</interval>
+                    <day-of-week>
+                        <weekday>monday</weekday>
+                        <weekday>tuesday</weekday>
+                        <weekday>wednesday</weekday>
+                        <weekday>thursday</weekday>
+                        <weekday>friday</weekday>
+                        <weekday>saturday</weekday>
+                        <weekday>sunday</weekday>
+                    </day-of-week>
+                </recurring-interval>
+            </run-recurring>
+        </triggers>
+    </job>
+</jobs>

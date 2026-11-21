@@ -1,0 +1,9 @@
+<div class="tab-pane qasimha-content" id="qasimha-content" role="tabpanel">
+    <fieldset class="payment-form-fields qasimha-payment">
+        <p class="qasimha-payment-description">${Resource.msg('qasimha.payment.description', 'qasimha', null)}</p>
+        <isif condition="${pdict.qasimha && pdict.qasimha.publicKey && pdict.qasimha.amount}">
+            <qasimha-widget type="summary" amount="${pdict.qasimha.amount}" inline-type="5" lang="${pdict.qasimha.lang}"></qasimha-widget>
+        </isif>
+        <qasimha-widget type="card-snippet" title="${Resource.msg('qasimha.payment.name', 'qasimha', null)}"></qasimha-widget>
+    </fieldset>
+</div>

@@ -1,0 +1,121 @@
+{
+  "root": true,
+  "extends": "airbnb-base/legacy",
+  "env": {
+    "es6": false
+  },
+  "parserOptions": {
+    "ecmaVersion": 5,
+    "sourceType": "script"
+  },
+  "globals": {
+    "request": "readonly",
+    "response": "readonly",
+    "session": "readonly",
+    "customer": "readonly",
+    "empty": "readonly"
+  },
+  "rules": {
+    "import/no-unresolved": "off",
+    "import/no-extraneous-dependencies": "off",
+    "indent": [
+      "error",
+      4,
+      {
+        "SwitchCase": 1,
+        "VariableDeclarator": 1
+      }
+    ],
+    "func-names": "off",
+    "vars-on-top": "off",
+    "global-require": "off",
+    "no-shadow": [
+      "error",
+      {
+        "allow": [
+          "err",
+          "callback"
+        ]
+      }
+    ],
+    "max-len": [
+      "error",
+      {
+        "code": 140,
+        "ignoreStrings": true,
+        "ignoreTemplateLiterals": true,
+        "ignoreRegExpLiterals": true,
+        "ignoreUrls": true
+      }
+    ],
+    "no-plusplus": "off",
+    "no-param-reassign": [
+      "error",
+      {
+        "props": false
+      }
+    ],
+    "no-underscore-dangle": "off",
+    "consistent-return": "off",
+    "no-use-before-define": [
+      "error",
+      {
+        "functions": false
+      }
+    ],
+    "strict": [
+      "error",
+      "global"
+    ],
+    "no-restricted-syntax": "off",
+    "no-continue": "off",
+    "prefer-destructuring": "off",
+    "no-bitwise": "off",
+    "no-mixed-operators": "off",
+    "operator-linebreak": "off",
+    "object-shorthand": "off",
+    "no-else-return": "off",
+    "default-case": "off",
+    "no-prototype-builtins": "off",
+    "object-curly-newline": "off",
+    "object-property-newline": "off",
+    "function-paren-newline": "off",
+    "function-call-argument-newline": "off",
+    "no-restricted-globals": "off"
+  },
+  "overrides": [
+    {
+      "files": [
+        "cartridges/int_qasimha/cartridge/static/default/js/qasimha-checkout.js"
+      ],
+      "env": {
+        "browser": true,
+        "jquery": true
+      },
+      "rules": {
+        "strict": [
+          "error",
+          "function"
+        ]
+      }
+    },
+    {
+      "files": [
+        "test/**/*.js",
+        "jest.config.js"
+      ],
+      "env": {
+        "node": true,
+        "jest": true,
+        "es2021": true
+      },
+      "parserOptions": {
+        "ecmaVersion": 2021
+      },
+      "rules": {
+        "strict": "off",
+        "no-new": "off"
+      }
+    }
+  ]
+}

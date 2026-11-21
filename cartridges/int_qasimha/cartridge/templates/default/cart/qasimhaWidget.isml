@@ -1,0 +1,5 @@
+<isif condition="${pdict.qasimha && pdict.qasimha.show && pdict.qasimha.amount}">
+    <div class="qasimha-widget-cart">
+        <qasimha-widget type="summary" amount="${pdict.qasimha.amount}" inline-type="2" lang="${pdict.qasimha.lang}" data-qasimha-cart="true"></qasimha-widget>
+    </div>
+</isif>

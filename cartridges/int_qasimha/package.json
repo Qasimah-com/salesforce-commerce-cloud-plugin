@@ -1,0 +1,6 @@
+{
+    "name": "int_qasimha",
+    "version": "0.1.0",
+    "description": "Qasimha core cartridge: services, hooks, controllers, templates and the bundled widget.",
+    "hooks": "./hooks.json"
+}

@@ -1,0 +1,5 @@
+<div class="container qasimha-message-container">
+    <div class="alert ${pdict.qasimhaMessageCode === 'cancelled' ? 'alert-info' : 'alert-danger'} qasimha-message" role="alert" data-qasimha-message="${pdict.qasimhaMessageCode}">
+        ${Resource.msg(pdict.qasimhaMessageKey, 'qasimha', null)}
+    </div>
+</div>

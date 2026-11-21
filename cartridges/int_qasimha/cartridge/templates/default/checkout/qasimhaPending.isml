@@ -1,0 +1,7 @@
+<isdecorate template="common/layout/checkout">
+    <div class="container qasimha-pending">
+        <h1 class="page-title">${Resource.msg('qasimha.pending.title', 'qasimha', null)}</h1>
+        <p>${Resource.msgf('qasimha.pending.body', 'qasimha', null, pdict.orderNo)}</p>
+        <a href="${pdict.continueUrl}" class="btn btn-outline-primary">${Resource.msg('qasimha.pending.continue', 'qasimha', null)}</a>
+    </div>
+</isdecorate>

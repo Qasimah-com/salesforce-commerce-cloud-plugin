@@ -1,0 +1,6 @@
+<div class="qasimha-summary">
+    <span class="qasimha-summary-method">${Resource.msg('qasimha.summary.label', 'qasimha', null)}</span>
+    <isif condition="${typeof payment.amount === 'number'}">
+        <span class="qasimha-summary-amount" dir="ltr">${dw.util.StringUtils.formatMoney(new dw.value.Money(payment.amount, session.currency.currencyCode))}</span>
+    </isif>
+</div>

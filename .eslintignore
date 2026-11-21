@@ -1,0 +1,4 @@
+node_modules/
+coverage/
+build/
+cartridges/int_qasimha/cartridge/static/default/js/qasimha-widget.js

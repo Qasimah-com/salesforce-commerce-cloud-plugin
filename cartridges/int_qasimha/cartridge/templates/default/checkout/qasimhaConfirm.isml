@@ -1,0 +1,11 @@
+<isdecorate template="common/layout/checkout">
+    <div class="container qasimha-continue">
+        <h1 class="page-title">${Resource.msg('qasimha.confirm.title', 'qasimha', null)}</h1>
+        <p>${Resource.msg('qasimha.confirm.body', 'qasimha', null)}</p>
+        <form method="post" action="${pdict.continueUrl}" data-qasimha-autosubmit="true">
+            <input type="hidden" name="orderID" value="${pdict.orderID}" />
+            <input type="hidden" name="orderToken" value="${pdict.orderToken}" />
+            <button type="submit" class="btn btn-primary">${Resource.msg('qasimha.confirm.button', 'qasimha', null)}</button>
+        </form>
+    </div>
+</isdecorate>

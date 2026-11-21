@@ -1,0 +1,11 @@
+<isif condition="${pdict.qasimha && pdict.qasimha.publicKey}">
+    <script>
+        window.qasimhaWidgetConfig = {
+            publicKey: "<isprint value="${pdict.qasimha.publicKey}" encoding="jsvalue" />",
+            lang: "<isprint value="${pdict.qasimha.lang}" encoding="jsvalue" />",
+            country: "SA"
+        };
+    </script>
+    <script defer src="${URLUtils.staticURL('/js/qasimha-widget.js')}"></script>
+    <script defer src="${URLUtils.staticURL('/js/qasimha-checkout.js')}"></script>
+</isif>

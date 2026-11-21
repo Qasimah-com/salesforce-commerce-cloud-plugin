@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+    <type-extension type-id="Order">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="qasimhaOrderId">
+                <display-name xml:lang="x-default">Qasimha order id</display-name>
+                <description xml:lang="x-default">The Qasimha order (installment) id returned when the checkout session was created.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="qasimhaReference">
+                <display-name xml:lang="x-default">Qasimha order reference</display-name>
+                <description xml:lang="x-default">The orderReferenceId sent to Qasimha (the order number).</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="qasimhaToken">
+                <display-name xml:lang="x-default">Qasimha return token</display-name>
+                <description xml:lang="x-default">Random token carried by the return URLs; compared before the order is read back.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="qasimhaPaymentUrl">
+                <display-name xml:lang="x-default">Qasimha checkout URL</display-name>
+                <description xml:lang="x-default">The hosted checkout URL the shopper is sent to.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="qasimhaStatus">
+                <display-name xml:lang="x-default">Qasimha status</display-name>
+                <description xml:lang="x-default">The last Qasimha order status the cartridge read back from the API.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="qasimhaFulfilled">
+                <display-name xml:lang="x-default">Qasimha fulfilment reported</display-name>
+                <description xml:lang="x-default">Set by the fulfilment job once the shipment was reported to Qasimha.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="Qasimha">
+                <display-name xml:lang="x-default">Qasimha</display-name>
+                <attribute attribute-id="qasimhaOrderId"/>
+                <attribute attribute-id="qasimhaReference"/>
+                <attribute attribute-id="qasimhaStatus"/>
+                <attribute attribute-id="qasimhaPaymentUrl"/>
+                <attribute attribute-id="qasimhaFulfilled"/>
+                <attribute attribute-id="qasimhaToken"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+
+    <type-extension type-id="SitePreferences">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="qasimhaEnabled">
+                <display-name xml:lang="x-default">Enabled</display-name>
+                <description xml:lang="x-default">Offer Qasimha at checkout and render the widget.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="qasimhaEnvironment">
+                <display-name xml:lang="x-default">Environment</display-name>
+                <description xml:lang="x-default">Must agree with the service credential: sandbox uses an sk_test_ key and the sandbox URL, production an sk_live_ key and the production URL.</description>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <select-multiple-flag>false</select-multiple-flag>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">Sandbox</display>
+                        <value>sandbox</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Production</display>
+                        <value>production</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="qasimhaPublishableKey">
+                <display-name xml:lang="x-default">Publishable key</display-name>
+                <description xml:lang="x-default">pk_test_ or pk_live_ key used only by the on-site widget. The secret key is NOT entered here: it is the password of the qasimha.merchant.api service credential.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="qasimhaWebhookSecret">
+                <display-name xml:lang="x-default">Webhook secret</display-name>
+                <description xml:lang="x-default">The whsec_ secret of the webhook endpoint registered for Qasimha-Webhook.</description>
+                <type>password</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="qasimhaMinAmount">
+                <display-name xml:lang="x-default">Minimum order amount</display-name>
+                <description xml:lang="x-default">Hide the payment method below this order total. Leave empty for no minimum.</description>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="qasimhaMaxAmount">
+                <display-name xml:lang="x-default">Maximum order amount</display-name>
+                <description xml:lang="x-default">Hide the payment method above this order total. Leave empty for no maximum.</description>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="qasimhaWidgetProduct">
+                <display-name xml:lang="x-default">Widget on product pages</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="qasimhaWidgetCart">
+                <display-name xml:lang="x-default">Widget on the cart page</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="Qasimha">
+                <display-name xml:lang="x-default">Qasimha</display-name>
+                <attribute attribute-id="qasimhaEnabled"/>
+                <attribute attribute-id="qasimhaEnvironment"/>
+                <attribute attribute-id="qasimhaPublishableKey"/>
+                <attribute attribute-id="qasimhaWebhookSecret"/>
+                <attribute attribute-id="qasimhaMinAmount"/>
+                <attribute attribute-id="qasimhaMaxAmount"/>
+                <attribute attribute-id="qasimhaWidgetProduct"/>
+                <attribute attribute-id="qasimhaWidgetCart"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+</metadata>

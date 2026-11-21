@@ -1,0 +1,7 @@
+{
+  "hostname": "your-sandbox.demandware.net",
+  "username": "your-bm-user",
+  "password": "your-bm-password-or-token",
+  "code-version": "version1",
+  "cartridge": ["int_qasimha", "int_qasimha_sfra"]
+}

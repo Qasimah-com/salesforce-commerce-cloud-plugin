@@ -1,0 +1,64 @@
+{
+    "step-types": {
+        "script-module-step": [
+            {
+                "@type-id": "custom.Qasimha.Fulfilment",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Reports every shipped order that has a Qasimha order id and is not yet fulfilled to the Qasimha merchant API. Runs once per order.",
+                "module": "int_qasimha/cartridge/scripts/jobs/qasimhaFulfilment.js",
+                "function": "execute",
+                "transactional": "false",
+                "timeout-in-seconds": "900",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "LookbackDays",
+                            "@type": "long",
+                            "@required": "false",
+                            "@trim": "true",
+                            "description": "Only orders modified within this many days are considered.",
+                            "default-value": "30"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        { "@code": "OK", "description": "Every candidate order was fulfilled or nothing was due." },
+                        { "@code": "ERROR", "description": "At least one order could not be fulfilled; it is retried on the next run." }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.Qasimha.PurgeWebhookEvents",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Deletes QasimhaWebhookEvent de-duplication records older than the retention period.",
+                "module": "int_qasimha/cartridge/scripts/jobs/qasimhaPurgeWebhookEvents.js",
+                "function": "execute",
+                "transactional": "false",
+                "timeout-in-seconds": "900",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "RetentionDays",
+                            "@type": "long",
+                            "@required": "false",
+                            "@trim": "true",
+                            "description": "Records older than this many days are removed.",
+                            "default-value": "30"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        { "@code": "OK", "description": "Finished." },
+                        { "@code": "ERROR", "description": "A record could not be removed." }
+                    ]
+                }
+            }
+        ]
+    }
+}
