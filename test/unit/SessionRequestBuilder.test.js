@@ -37,7 +37,6 @@ describe('SessionRequestBuilder', () => {
             discountAmount: 50,
             currencyCode: 'SAR',
             countryCode: 'SA',
-            paymentType: 'pay_by_instalments',
             instalments: 4,
             language: 'ar',
             consumer: { firstName: 'Noura', lastName: 'Al-Shammari', phoneNumber: '+966512349999', email: 'shopper@example.com', nationalId: null },
@@ -45,6 +44,7 @@ describe('SessionRequestBuilder', () => {
             riskAssessment: { orderIsDigital: false, isExistingCustomer: true, totalOrderCount: 2 },
             merchantUrl: URLS
         });
+        expect(request).not.toHaveProperty('paymentType');
         expect(request.items).toEqual([
             { referenceId: 'SKU-A', name: 'سماعات لاسلكية', type: 'physical', sku: 'SKU-A', quantity: 3, unitPrice: 33.34, totalAmount: 100, taxAmount: 13.04, discountAmount: 0.02, imageUrl: 'https://shop.example/a.jpg' },
             { referenceId: 'SKU-B', name: 'Charger', type: 'physical', sku: 'SKU-B', quantity: 1, unitPrice: 57.5, totalAmount: 57.5, taxAmount: 7.5, discountAmount: 0, imageUrl: null },

@@ -172,7 +172,6 @@ function build(snapshot, urls) {
         currencyCode: optional(snapshot.currencyCode, 3) || 'SAR',
         countryCode: 'SA',
         description: optional(snapshot.description, LIMITS.description),
-        paymentType: 'pay_by_instalments',
         instalments: 4,
         language: language(snapshot.locale),
         items: items,
